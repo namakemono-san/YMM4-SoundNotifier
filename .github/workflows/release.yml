@@ -5,6 +5,9 @@ on:
     tags:
       - "v*"
 
+env:
+  PLUGIN_NAME: YMM4SoundNotifier
+
 jobs:
   build_and_release:
     name: Build and Release
@@ -30,19 +33,15 @@ jobs:
         shell: pwsh
         run: |
           $tag = "${{ github.ref_name }}"
-          "tag=$tag" >> $env:GITHUB_OUTPUT
           "version=$($tag.TrimStart('v'))" >> $env:GITHUB_OUTPUT
 
       - name: Publish
         shell: pwsh
         env:
-          CI: "true"
+          YMM4_PATH: ${{ steps.ymm4.outputs.path }}
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
-          dotnet publish YMM4SoundNotifier/YMM4SoundNotifier.csproj `
-            --configuration Release `
-            --output publish `
-            -p:YMM4_PATH="${{ steps.ymm4.outputs.path }}" `
-            -p:Version="${{ steps.version.outputs.version }}"
+          dotnet publish YMM4SoundNotifier/YMM4SoundNotifier.csproj --configuration Release --output publish -p:Version="$env:VERSION"
 
       - name: Copy README and LICENSE to publish folder
         shell: pwsh
@@ -53,8 +52,8 @@ jobs:
       - name: Create ZIP and rename to .ymme
         shell: pwsh
         run: |
-          Compress-Archive -Path "publish\*" -DestinationPath "YMM4SoundNotifier.zip" -CompressionLevel Optimal
-          Move-Item "YMM4SoundNotifier.zip" "YMM4SoundNotifier.ymme"
+          Compress-Archive -Path "publish\*" -DestinationPath "$env:PLUGIN_NAME.zip" -CompressionLevel Optimal
+          Move-Item "$env:PLUGIN_NAME.zip" "$env:PLUGIN_NAME.ymme"
 
       - name: Create Release
         uses: ncipollo/release-action@v1
@@ -62,6 +61,6 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           tag: ${{ github.ref_name }}
           name: ${{ github.ref_name }}
-          artifacts: YMM4SoundNotifier.ymme
+          artifacts: ${{ env.PLUGIN_NAME }}.ymme
           draft: true
           prerelease: true
