@@ -8,7 +8,7 @@ If you discover a security vulnerability in YMM4 Sound Notifier, please report i
 
 Instead, report security issues by email:
 
-support@yuzunix.dev
+security@yuzunix.dev
 
 When reporting a security issue, please include:
 
