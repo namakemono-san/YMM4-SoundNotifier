@@ -28,5 +28,5 @@ jobs:
       - name: Build
         shell: pwsh
         env:
-          CI: "true"
-        run: dotnet build --configuration Release -p:YMM4_PATH="${{ steps.ymm4.outputs.path }}"
+          YMM4_PATH: ${{ steps.ymm4.outputs.path }}
+        run: dotnet build --configuration Release
