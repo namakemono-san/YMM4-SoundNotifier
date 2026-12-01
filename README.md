@@ -20,10 +20,10 @@
 
 ## 動作確認済みバージョン
 
-- YukkuriMovieMaker v4.56.0.1
-- YukkuriMovieMaker v4.56.0.1 Lite
+- YukkuriMovieMaker v4.58.0.0
+- YukkuriMovieMaker v4.58.0.0 Lite
 
-**YukkuriMovieMaker v4.56.0.0 以上**（Lite 版も同じ）が必要です。
+**YukkuriMovieMaker v4.58.0.0 以上**（Lite 版も同じ）が必要です。
 
 > [!IMPORTANT]
 > v4.56.0.0 未満の YMM4 に入れると、**YMM4 自体が起動しなくなります。**  

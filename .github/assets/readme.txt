@@ -27,10 +27,10 @@ YMM4 Sound Notifier は、ゆっくりMovieMaker4（以下、YMM4）の操作に
 
 ◆ 動作確認済みバージョン
 
-- YukkuriMovieMaker v4.56.0.1
-- YukkuriMovieMaker v4.56.0.1 Lite
+- YukkuriMovieMaker v4.58.0.0
+- YukkuriMovieMaker v4.58.0.0 Lite
 
-YukkuriMovieMaker v4.56.0.0 以上が必要です（Lite版も同じ）。
+YukkuriMovieMaker v4.58.0.0 以上が必要です（Lite版も同じ）。
 
 【重要】
 v4.56.0.0 未満のYMM4に入れると、YMM4自体が起動しなくなります。
