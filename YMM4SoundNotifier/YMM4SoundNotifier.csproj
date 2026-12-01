@@ -1,7 +1,7 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetFramework>net11.0-windows10.0.19041.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <UseWPF>true</UseWPF>
@@ -11,7 +11,9 @@
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
     <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
-    <OutDir>$(SolutionDir)build\$(Configuration)\</OutDir>
+    <OutDir>$(MSBuildThisFileDirectory)..\build\$(Configuration)\</OutDir>
+    <UsesYmm4>true</UsesYmm4>
+    <Ymm4PluginName>YMM4SoundNotifier</Ymm4PluginName>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
@@ -24,21 +26,12 @@
     <DebugSymbols>false</DebugSymbols>
   </PropertyGroup>
 
-  <PropertyGroup>
-    <YmmRefDir>$(YMM4_PATH)\</YmmRefDir>
-  </PropertyGroup>
-
-  <Target Name="EnsureYmm4Path" BeforeTargets="ResolveAssemblyReferences"
-          Condition="!Exists('$(YMM4_PATH)\YukkuriMovieMaker.Plugin.dll')">
-    <Error Text="YMM4 のインストールフォルダが見つかりません。環境変数 YMM4_PATH に設定するか、dotnet build -p:YMM4_PATH=&quot;C:\path\to\YukkuriMovieMaker&quot; のように指定してください。（現在の値: '$(YMM4_PATH)'）" />
-  </Target>
-
   <ItemGroup>
-    <Reference Include="YukkuriMovieMaker.Plugin" HintPath="$(YmmRefDir)YukkuriMovieMaker.Plugin.dll" Private="false" ExcludeAssets="runtime" />
-    <Reference Include="YukkuriMovieMaker.Controls" HintPath="$(YmmRefDir)YukkuriMovieMaker.Controls.dll" Private="false" ExcludeAssets="runtime" />
-    <Reference Include="NAudio" HintPath="$(YmmRefDir)NAudio.dll" Private="false" ExcludeAssets="runtime" />
-    <Reference Include="NAudio.Core" HintPath="$(YmmRefDir)NAudio.Core.dll" Private="false" ExcludeAssets="runtime" />
-    <Reference Include="NAudio.WinMM" HintPath="$(YmmRefDir)NAudio.WinMM.dll" Private="false" ExcludeAssets="runtime" />
+    <Reference Include="YukkuriMovieMaker.Plugin" HintPath="$(YMM4_PATH)\YukkuriMovieMaker.Plugin.dll" Private="false" ExcludeAssets="runtime" />
+    <Reference Include="YukkuriMovieMaker.Controls" HintPath="$(YMM4_PATH)\YukkuriMovieMaker.Controls.dll" Private="false" ExcludeAssets="runtime" />
+    <Reference Include="NAudio" HintPath="$(YMM4_PATH)\NAudio.dll" Private="false" ExcludeAssets="runtime" />
+    <Reference Include="NAudio.Core" HintPath="$(YMM4_PATH)\NAudio.Core.dll" Private="false" ExcludeAssets="runtime" />
+    <Reference Include="NAudio.WinMM" HintPath="$(YMM4_PATH)\NAudio.WinMM.dll" Private="false" ExcludeAssets="runtime" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(Configuration)' == 'Debug' And Exists('$(YMM4_PATH)\YukkuriMovieMaker.Plugin.dll')">
@@ -53,22 +46,6 @@
 
     <Copy SourceFiles="@(ExistingDesignTimeAssembly)"
           DestinationFolder="$(OutDir)"
-          SkipUnchangedFiles="true"
-          ContinueOnError="WarnAndContinue"
-          Retries="0" />
-  </Target>
-
-  <Target Name="PostBuild" AfterTargets="CopyDesignTimeAssemblies"
-          Condition="'$(CI)' != 'true' And Exists('$(YMM4_PATH)\YukkuriMovieMaker.exe')">
-    <ItemGroup>
-      <BuildArtifacts Include="$(TargetPath)" />
-      <BuildArtifacts Include="$(TargetDir)$(TargetName).pdb" Condition="Exists('$(TargetDir)$(TargetName).pdb')" />
-      <BuildArtifacts Include="@(ReferenceCopyLocalPaths)" />
-      <DeployDest Include="@(BuildArtifacts->'$(YMM4_PATH)\user\plugin\YMM4SoundNotifier\%(Filename)%(Extension)')" />
-    </ItemGroup>
-
-    <Copy SourceFiles="@(BuildArtifacts)"
-          DestinationFiles="@(DeployDest)"
           SkipUnchangedFiles="true"
           ContinueOnError="WarnAndContinue"
           Retries="0" />
