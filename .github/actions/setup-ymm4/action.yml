@@ -20,7 +20,7 @@ runs:
         GH_TOKEN: ${{ github.token }}
       run: |
         $headers = @{
-          "User-Agent"    = "YMM4SoundNotifier-CI"
+          "User-Agent"    = "YMM4Plugin-CI"
           "Authorization" = "Bearer $env:GH_TOKEN"
         }
         $release = Invoke-RestMethod -Headers $headers `
