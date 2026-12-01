@@ -10,7 +10,7 @@ public class Plugin : IPlugin, IDisposable
 {
     public string Name => "YMM4 Sound Notifier";
 
-    public IPluginUpdater Updater => new GitHubReleasesPluginUpdater<Plugin>("namakemono-san", "YMM4-SoundNotifier");
+    public IPluginUpdater? Updater { get; } = new GitHubReleasesPluginUpdater<Plugin>("namakemono-san", "YMM4-SoundNotifier");
 
     private readonly SoundNotifier notifier = new();
 
