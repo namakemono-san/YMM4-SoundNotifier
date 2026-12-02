@@ -1,6 +1,6 @@
 # YMM4 Sound Notifier
 
-**YMM4 Sound Notifier** は、**YukkuriMovieMaker4**（以下、YMM4）の操作に合わせて、設定した音声ファイルを鳴らすプラグインです。
+**YMM4 Sound Notifier** は、**ゆっくりMovieMaker4**（以下、YMM4）の操作に合わせて、設定した音声ファイルを鳴らすプラグインです。
 
 ## 主な機能
 
@@ -23,7 +23,7 @@
 - YukkuriMovieMaker v4.58.0.0
 - YukkuriMovieMaker v4.58.0.0 Lite
 
-**YukkuriMovieMaker v4.58.0.0 以上**（Lite 版も同じ）が必要です。
+**YMM4 v4.58.0.0 以上**（Lite 版も同じ）が必要です。
 
 > [!IMPORTANT]
 > v4.56.0.0 未満の YMM4 に入れると、**YMM4 自体が起動しなくなります。**  
@@ -65,7 +65,7 @@ YMM4の「設定」タブに **YMM4 Sound Notifier** が追加されます。
 
 ### プラグインが読み込まれていない場合
 
-- YukkuriMovieMaker のバージョンが、動作確認済みバージョン以降か確認してください。
+- YMM4 のバージョンが、動作確認済みバージョン以降か確認してください。
 - `user\plugin\YMM4SoundNotifier\` に `YMM4SoundNotifier.dll` が配置されているか確認してください。
 - 旧バージョンの DLL が同じフォルダに残っていると二重に読み込まれます。不要な DLL は削除してください。
 - インストール時にエラーが発生していなかったか確認してください。
